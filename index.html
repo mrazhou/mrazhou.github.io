@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qing Zhou | Ph.D. Candidate, Northwestern Polytechnical University</title>
+<meta name="description" content="Qing Zhou is a Ph.D. candidate at iOPEN, Northwestern Polytechnical University, working on efficient training and inference of large models, and on temporal remote sensing interpretation.">
+<meta name="author" content="Qing Zhou">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@300;500;600&display=swap">
+<style>
+  :root{
+    --ink:#19222f;
+    --ink-soft:#2d3846;
+    --muted:#5b6573;
+    --line:#e5e8ed;
+    --accent:#1f4e79;
+    --accent-soft:#f1f5f9;
+    --gold:#a97c33;
+    --bg:#fff;
+    --max:1180px;
+    --serif:"Source Serif 4","Iowan Old Style","Palatino Linotype",Georgia,"Noto Serif SC","Songti SC",serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:15.5px;line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;text-underline-offset:2px;}
+
+  .wrap{
+    max-width:var(--max);margin:0 auto;padding:0 32px;
+    display:grid;grid-template-columns:250px minmax(0,1fr);gap:64px;align-items:start;
+  }
+
+  /* ================= 侧栏 ================= */
+  .side{position:sticky;top:0;padding:56px 0 60px;}
+  .avatar{
+    width:128px;height:128px;border-radius:50%;object-fit:cover;object-position:center 20%;
+    background:var(--accent-soft);border:1px solid var(--line);display:block;margin-bottom:22px;
+  }
+  .side h1{font-size:25px;letter-spacing:-.2px;margin:0 0 2px;font-weight:640;}
+  .side .zh{
+    font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+    font-size:17px;font-weight:500;color:var(--ink-soft);
+    letter-spacing:.32em;margin:0 0 16px -2px;line-height:1.2;
+  }
+  .side .role{font-size:13.5px;color:var(--ink-soft);margin:0 0 2px;}
+  .side .aff{font-size:13.5px;color:var(--muted);margin:0 0 22px;line-height:1.58;}
+  .links{list-style:none;padding:0;margin:0 0 28px;font-size:13.5px;}
+  .links li{margin:0 0 8px;display:flex;gap:9px;align-items:baseline;}
+  .links .k{
+    color:#76818e;min-width:48px;font-size:10.5px;
+    text-transform:uppercase;letter-spacing:.1em;
+  }
+  .qr{display:flex;align-items:center;gap:12px;margin:2px 0 26px;}
+  .qr img{width:84px;height:84px;display:block;border:1px solid var(--line);border-radius:4px;}
+  .qr span{
+    font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+    color:#76818e;line-height:1.8;
+  }
+  .sidenav{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:1px;}
+  .sidenav a{
+    font-size:12.5px;color:var(--muted);padding:5px 0 5px 11px;
+    border-left:2px solid transparent;transition:.16s;
+  }
+  .sidenav a:hover{
+    color:var(--accent);border-left-color:var(--accent);text-decoration:none;
+    background:linear-gradient(90deg,var(--accent-soft),transparent);
+  }
+
+  /* ================= 正文 ================= */
+  main{padding:56px 0 96px;min-width:0;}
+  section{margin-bottom:54px;scroll-margin-top:24px;}
+
+  h2.sec{
+    font-size:11.5px;text-transform:uppercase;letter-spacing:.18em;
+    color:var(--accent);font-weight:640;margin:0 0 20px;padding-bottom:10px;
+    border-bottom:1px solid var(--line);
+    display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  }
+  h2.sec > span:first-child{display:inline-flex;align-items:center;gap:8px;}
+  h2.sec span.cnt{
+    font-size:10px;letter-spacing:.08em;color:#76818e;font-weight:400;text-transform:none;
+  }
+
+  .lede{font-size:15.5px;color:var(--ink-soft);margin:0 0 14px;}
+  .epigraph{
+    font-family:var(--serif);font-style:italic;
+    font-size:18.5px;line-height:1.7;color:var(--ink);
+    margin:26px 0 0;padding-top:18px;
+    border-top:1px solid var(--line);
+    letter-spacing:.005em;
+  }
+  .lede strong{color:var(--ink);font-weight:600;}
+
+  /* 新闻 / 研究方向：清单式 */
+  .news{list-style:none;padding:0;margin:0;font-size:14px;color:var(--ink-soft);}
+  .news li{padding:5px 0;line-height:1.62;}
+  .news .d{
+    font-style:italic;color:var(--accent);margin-right:7px;
+    font-variant-numeric:tabular-nums;
+  }
+  .news .d::after{content:":";font-style:normal;color:var(--muted);}
+  .news b{color:var(--ink);font-weight:600;}
+
+  .topics{list-style:none;padding:0;margin:0;font-size:14.5px;color:var(--ink-soft);}
+  .topics li{
+    position:relative;padding:2px 0 2px 20px;line-height:1.55;
+  }
+  .topics li::before{
+    content:"";position:absolute;left:2px;top:10px;
+    width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.55;
+  }
+  .topics b{color:var(--ink);font-weight:640;}
+
+  /* 研究主线 */
+  .theme{
+    display:grid;grid-template-columns:52px 1fr;gap:18px;
+    padding:20px 0;border-bottom:1px solid #f1f3f6;
+  }
+  .theme:first-of-type{padding-top:4px;}
+  .theme:last-child{border-bottom:none;}
+  .theme .no{
+    font-family:var(--serif);font-size:13px;color:#96a1af;
+    letter-spacing:.06em;padding-top:3px;
+  }
+  .theme h3{margin:0 0 7px;font-size:15.5px;font-weight:640;color:var(--ink);}
+  .theme p{margin:0 0 7px;font-size:14px;color:var(--ink-soft);}
+  .theme .rep{font-size:12.5px;color:var(--muted);font-style:italic;}
+  .theme .rep b{font-style:normal;font-weight:600;color:var(--ink-soft);}
+
+  /* 论文：精选卡片 */
+  .pub{
+    display:grid;grid-template-columns:286px minmax(0,1fr);gap:26px;
+    align-items:stretch;padding:22px 0;border-bottom:1px solid #f1f3f6;
+  }
+  .pub:last-child{border-bottom:none;}
+  .fig{
+    width:100%;height:100%;min-height:150px;display:block;
+    object-fit:contain;object-position:left center;
+    border:1px solid var(--line);border-radius:4px;
+    background:#fff;margin:0;padding:6px;
+  }
+  .pub .body{min-width:0;display:flex;flex-direction:column;justify-content:center;}
+  .pub .title{
+    font-family:var(--serif);font-weight:600;color:var(--ink);
+    font-size:16px;line-height:1.5;margin:0 0 5px;
+  }
+  .pub .authors{font-size:12.8px;color:var(--muted);margin:0 0 6px;line-height:1.62;}
+  .pub .authors .me{color:var(--ink);font-weight:600;}
+  .pub .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12.5px;}
+  .venue{font-style:italic;color:var(--accent);font-size:13px;letter-spacing:.01em;}
+  .badge{
+    font-size:10px;letter-spacing:.06em;text-transform:uppercase;
+    border:1px solid #dde6f0;background:var(--accent-soft);
+    color:var(--accent);border-radius:2px;padding:1.5px 7px;
+  }
+  .badge.hl{border-color:#eadfc9;background:#fdfaf3;color:var(--gold);font-weight:600;}
+  .pub .result{font-size:13.5px;color:var(--ink-soft);margin:7px 0 0;}
+  .pub .result b{color:var(--ink);font-weight:600;}
+  .pub .acts{margin-top:11px;display:flex;flex-wrap:wrap;gap:8px;}
+  .pub .acts a{
+    font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;
+    color:var(--accent);background:var(--accent-soft);
+    border:1px solid #cfdded;border-radius:2px;
+    padding:2px 10px;line-height:1.6;
+  }
+  .pub .acts a:hover{
+    text-decoration:none;background:var(--accent);border-color:var(--accent);color:#fff;
+  }
+
+  /* 论文：完整列表（连续编号） */
+  #fulllist{counter-reset:p;}
+  .year{
+    font-size:10.5px;letter-spacing:.16em;color:#7b8593;
+    margin:26px 0 6px;padding-bottom:6px;border-bottom:1px solid #f2f4f7;
+  }
+  .year:first-of-type{margin-top:0;}
+  .fulllist{list-style:none;padding:0;margin:0;}
+  .fulllist li{
+    counter-increment:p;position:relative;
+    font-size:12.9px;line-height:22px;color:#3d4855;
+    padding:5px 0 5px 26px;
+  }
+  .fulllist li::before{
+    content:counter(p)".";
+    position:absolute;left:0;top:5px;width:18px;text-align:right;
+    font-size:11px;line-height:22px;color:#939eac;font-variant-numeric:tabular-nums;
+  }
+  .fulllist .me{color:var(--ink);font-weight:600;}
+  .fulllist .vn{font-style:italic;color:var(--accent);}
+  .fulllist .note{color:var(--gold);font-size:11.5px;letter-spacing:.03em;}
+  .fulllist .pl{
+    display:inline-block;
+    font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;
+    color:var(--accent);background:var(--accent-soft);
+    border:1px solid #cfdded;border-radius:2px;
+    padding:0 6px;margin-left:6px;line-height:1.6;
+  }
+  .fulllist .pl:hover{
+    text-decoration:none;background:var(--accent);border-color:var(--accent);color:#fff;
+  }
+
+  /* 服务 */
+  .kv{list-style:none;padding:0;margin:0;font-size:13.5px;}
+  .kv li{
+    display:grid;grid-template-columns:92px 1fr;gap:16px;
+    padding:9px 0;border-bottom:1px dashed #f0f3f6;color:var(--ink-soft);
+  }
+  .kv li:last-child{border-bottom:none;}
+  .kv .k{color:#76818e;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding-top:3px;}
+
+  footer{
+    margin-top:60px;padding-top:18px;border-top:1px solid var(--line);
+    font-size:11.5px;color:#8a94a1;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  }
+
+
+  .credo{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:17px;line-height:1.7;color:var(--ink);
+    margin:20px 0 2px;letter-spacing:.005em;
+  }
+  .kw{
+    font-weight:600;color:var(--ink);
+    background:linear-gradient(transparent 64%, rgba(169,124,51,.20) 64%);
+    padding:0 1px;
+  }
+
+  /* ================= 响应式 ================= */
+  @media (max-width:940px){
+    .wrap{grid-template-columns:1fr;gap:0;padding:0 22px;}
+    .side{position:static;padding:36px 0 24px;border-bottom:1px solid var(--line);}
+    .side-top{display:flex;gap:18px;align-items:center;justify-content:center;text-align:center;}
+    .avatar{width:86px;height:86px;margin-bottom:0;flex:none;}
+    .sidenav{display:none;}
+    .links{margin-bottom:16px;}
+    main{padding:32px 0 72px;}
+    .news li{padding:4px 0;}
+    .theme{grid-template-columns:30px 1fr;gap:10px;}
+    .pub{grid-template-columns:1fr;gap:14px;}
+    .fig{height:auto;max-height:230px;padding:4px;object-position:center;}
+    .pub .body{text-align:left;}
+    .side .zh{margin-left:0;letter-spacing:.3em;text-indent:.3em;}
+    .side .role,.side .aff{text-align:center;}
+    .links li{justify-content:center;}
+    .qr{justify-content:center;}
+    .kv li{grid-template-columns:1fr;gap:3px;}
+  }
+  @media print{
+    .side{position:static;}.sidenav,.links,.qr{display:none;}
+    .wrap{display:block;}body{font-size:11pt;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ================= 侧栏 ================= -->
+  <aside class="side">
+    <div class="side-top">
+      <img class="avatar" src="assets/avatar.png" alt="Portrait of Qing Zhou">
+      <div>
+        <h1>Qing Zhou</h1>
+        <p class="zh">周情</p>
+      </div>
+    </div>
+
+    <p class="role">Ph.D. Candidate</p>
+    <p class="aff">
+      School of Artificial Intelligence, Optics and Electronics (iOPEN)<br>
+      Northwestern Polytechnical University, Xi'an
+    </p>
+
+    <ul class="links">
+      <li><span class="k">Email</span><span><a href="mailto:mrazhou@foxmail.com">mrazhou@foxmail.com</a></span></li>
+      <li><span class="k">Scholar</span><span><a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;user=DyI5gRcAAAAJ" target="_blank" rel="noopener">Google Scholar</a></span></li>
+      <li><span class="k">GitHub</span><span><a href="https://github.com/mrazhou" target="_blank" rel="noopener">github.com/mrazhou</a></span></li>
+      <!-- 把 CV.pdf 放进 assets/ 后取消注释 -->
+      <!-- <li><span class="k">CV</span><span><a href="assets/CV.pdf" target="_blank" rel="noopener">Curriculum Vitae</a></span></li> -->
+    </ul>
+
+    <div class="qr">
+      <img src="assets/wechat.jpg" alt="WeChat QR code of Qing Zhou">
+      <span>WeChat<br>Scan to add</span>
+    </div>
+
+    <nav class="sidenav">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#news">News</a>
+      <a href="#publications">Selected Works</a>
+      <a href="#fulllist">All Publications</a>
+      <a href="#service">Service</a>
+    </nav>
+  </aside>
+
+  <!-- ================= 正文 ================= -->
+  <main>
+
+    <!-- ---------- About ---------- -->
+    <section id="about">
+      <h2 class="sec"><span>👤 About</span></h2>
+
+      <p class="lede">
+        I am a final-year Ph.D. candidate at <strong>iOPEN, Northwestern Polytechnical University</strong>, advised by
+        <strong>Prof. Qi Wang</strong>. My research interests include <span class="kw">efficient training and inference of large models</span>,
+        and <span class="kw">temporal remote sensing interpretation</span> with <span class="kw">multimodal large models</span>.
+      </p>
+      <p class="credo">
+        Compression is intelligence — first of knowledge, then of the cost of knowing.
+      </p>
+    </section>
+
+    <!-- ---------- Research Topics ---------- -->
+    <section id="research">
+      <h2 class="sec"><span>🔍 Research Topics</span></h2>
+
+      <ul class="topics">
+        <li><b>Efficient Training &amp; Inference of Large Models</b> : Data Pruning, Token Merging, Training-Free Acceleration, etc.</li>
+        <li><b>Temporal Remote Sensing Interpretation</b> : Change Detection, Change Captioning, Change Retrieval, etc.</li>
+        <li><b>Multimodal Large Models</b> : Referring &amp; Reasoning Segmentation, Label-Efficient Learning, etc.</li>
+        <li><b>Generative Models for Earth Observation</b> : High-Resolution Synthesis, Layout-Controlled Diffusion, etc.</li>
+      </ul>
+    </section>
+
+
+    <!-- ---------- News ---------- -->
+    <section id="news">
+      <h2 class="sec"><span>🔥 News</span></h2>
+      <ul class="news">
+        <li><span class="d">2026.11</span>Selected for the <b>CAST Young Science and Technology Talent Cultivation Program</b>. 🎉</li>
+        <li><span class="d">2026.10</span><b>BLS</b> is selected as a <b>CVPR 2026 Highlight</b>. 🎉</li>
+        <li><span class="d">2026.09</span>Two papers are accepted by <b>ICML 2026</b>.</li>
+        <li><span class="d">2026.08</span><b>ReMatch</b> is accepted by <b>KDD 2026</b>.</li>
+        <li><span class="d">2026.02</span><b>RISE</b> and <b>WeCap</b> are accepted by <b>AAAI 2026</b> and <b>IEEE T-GRS</b>.</li>
+      </ul>
+    </section>
+
+
+    <!-- ---------- Selected ---------- -->
+    <section id="publications">
+      <h2 class="sec"><span>⭐ Selected Works</span><span class="cnt">* equal contribution</span></h2>
+
+      <div class="pub">
+        <img class="fig" src="assets/figs/bls.png" alt="BLS: black-box integration versus intrusive per-sample loss implementation">
+        <div class="body">
+        <p class="title">Batch Loss Score for Dynamic Data Pruning</p>
+        <p class="authors"><span class="me">Q. Zhou</span>, B. Zhao, T. Yang, H. Zhang, J. Gao, Q. Wang</p>
+        <div class="meta">
+          <span class="venue">CVPR 2026</span>
+          <span class="badge hl">Highlight</span>
+          <span class="badge">CCF-A</span>
+        </div>
+        <p class="result">Sample importance without per-sample loss: an EMA over batch losses acts as a low-pass filter on
+        batch-composition noise. <b>Three lines of code</b>, <b>20–50%</b> of samples pruned losslessly across 14 datasets,
+        11 tasks and 18 models.</p>
+        <div class="acts">
+          <a href="https://arxiv.org/abs/2604.04681" target="_blank" rel="noopener">Paper</a>
+          <a href="https://github.com/mrazhou/BLS" target="_blank" rel="noopener">Code</a>
+        </div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <img class="fig" src="assets/figs/sqrtr_combo.png" alt="Performance collapse, radial drift and angular shift, with per-layer feature fidelity maps">
+        <div class="body">
+        <p class="title">Statistically Calibrated Scaling for Token Merging in Transformers</p>
+        <p class="authors"><span class="me">Q. Zhou</span>, H. Zhang, T. Yang, J. Gao, Q. Wang</p>
+        <div class="meta">
+          <span class="venue">ICML 2026</span>
+          <span class="badge">CCF-A</span>
+        </div>
+        <p class="result">A radial–angular decomposition shows why merged tokens lose energy and semantics; one factor
+        <b>√r</b> repairs both. <b>+29%</b> accuracy over strong merging baselines at aggressive compression, in two lines of code.</p>
+        <div class="acts">
+          <a href="https://openreview.net/forum?id=9A6aXciRTI" target="_blank" rel="noopener">Paper</a>
+          <a href="https://github.com/mrazhou/sqrt_r" target="_blank" rel="noopener">Code</a>
+        </div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <img class="fig" src="assets/figs/rise.png" alt="RISE framework: semantic reward replaces mask supervision">
+        <div class="body">
+        <p class="title">Reasoning via Implicit Self-supervised Emergence for Instruction Segmentation</p>
+        <p class="authors"><span class="me">Q. Zhou</span>, L. Yang, Y. Jia, J. Gao, W. Ni, J. Wu, Q. Wang</p>
+        <div class="meta">
+          <span class="venue">AAAI 2026</span>
+          <span class="badge">CCF-A</span>
+        </div>
+        <p class="result">No mask annotation at all: image–text alignment alone is a sufficient GRPO reward. <b>58.7 gIoU</b> on
+        ReasonSeg, and <b>79.6 cIoU</b> on RefCOCO from 2,000 ImageNet pairs — a chain of thought emerging from one scalar.</p>
+        <div class="acts">
+          <a href="https://doi.org/10.1609/aaai.v40i16.38382" target="_blank" rel="noopener">Paper</a>
+          <a href="https://github.com/mrazhou/RISE" target="_blank" rel="noopener">Code</a>
+        </div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <img class="fig" src="assets/figs/sen.png" alt="SEN: bi-temporal contrastive pre-training and single-stream extractor">
+        <div class="body">
+        <p class="title">Single-stream Extractor Network with Contrastive Pre-training for Remote Sensing Change Captioning</p>
+        <p class="authors"><span class="me">Q. Zhou</span>, J. Gao, Y. Yuan, Q. Wang</p>
+        <div class="meta">
+          <span class="venue">IEEE T-GRS 2024</span>
+          <span class="badge">CAS Q1 · TOP</span>
+        </div>
+        <p class="result">Bi-temporal contrastive pre-training inside a single-stream extractor removes both the domain gap and
+        the doubled feature-extraction cost of dual-stream designs — the backbone of our later change-captioning line.</p>
+        <div class="acts">
+          <a href="https://doi.org/10.1109/TGRS.2024.3400966" target="_blank" rel="noopener">Paper</a>
+          <a href="https://github.com/mrazhou/SEN" target="_blank" rel="noopener">Code</a>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Full list ---------- -->
+    <section id="fulllist">
+      <h2 class="sec"><span>📚 All Publications</span><span class="cnt">* equal contribution · 2024 – 2027</span></h2>
+
+      <p class="year">2027</p>
+      <ol class="fulllist">
+        <li><span class="me">Q. Zhou</span>, J. Huang, J. Gao, Q. Wang. Text-only Synthesis for Zero-shot Visual Captioning. <span class="vn">Pattern Recognition</span>, vol. 183, 114985.<a class="pl" href="https://doi.org/10.1016/j.patcog.2026.114985" target="_blank" rel="noopener">DOI</a></li>
+        <li><span class="me">Q. Zhou</span>, Y. Jia, J. Gao, Q. Wang. Efficient Reasoning via Compression for Language Segmentation. <span class="vn">arXiv preprint</span></li>
+      </ol>
+
+      <p class="year">2026</p>
+      <ol class="fulllist">
+        <li><span class="me">Q. Zhou</span>, H. Zhang, T. Yang, J. Gao, Q. Wang. Statistically Calibrated Scaling for Token Merging in Transformers. <span class="vn">ICML 2026</span>.<a class="pl" href="https://openreview.net/pdf?id=9A6aXciRTI" target="_blank" rel="noopener">PDF</a><a class="pl" href="https://github.com/mrazhou/sqrt_r" target="_blank" rel="noopener">Code</a></li>
+        <li><span class="me">Q. Zhou</span>, B. Zhao, T. Yang, H. Zhang, J. Gao, Q. Wang. Batch Loss Score for Dynamic Data Pruning. <span class="vn">CVPR 2026</span>. <span class="note">Highlight</span><a class="pl" href="https://crabwq.github.io/pdf/2026%20BLS.pdf" target="_blank" rel="noopener">PDF</a><a class="pl" href="https://github.com/mrazhou/BLS" target="_blank" rel="noopener">Code</a></li>
+        <li><span class="me">Q. Zhou</span>, T. Yang, B. Zhao, H. Zhang, J. Gao, Q. Wang. Inconsistency Biases in Dynamic Data Pruning. <span class="vn">ICLR 2026</span>.<a class="pl" href="https://openreview.net/pdf?id=Zw1Uw7u6Su" target="_blank" rel="noopener">PDF</a><a class="pl" href="https://github.com/mrazhou/RePB" target="_blank" rel="noopener">Code</a></li>
+        <li><span class="me">Q. Zhou</span>, X. Gong, W. Wu, Y. Jia, J. Gao, Q. Wang. Relaxed Bipartite Matching with Structural Inertia for Efficient Diffusion. <span class="vn">KDD 2026</span>.<a class="pl" href="https://crabwq.github.io/pdf/2026%20ReMatch.pdf" target="_blank" rel="noopener">PDF</a><a class="pl" href="https://github.com/mrazhou/ReMatch" target="_blank" rel="noopener">Code</a></li>
+        <li><span class="me">Q. Zhou</span>, L. Yang, Y. Jia, J. Gao, W. Ni, J. Wu, Q. Wang. Reasoning via Implicit Self-supervised Emergence for Instruction Segmentation. <span class="vn">AAAI 2026</span>.<a class="pl" href="https://crabwq.github.io/pdf/2025%20RISE_AAAI26.pdf" target="_blank" rel="noopener">PDF</a><a class="pl" href="https://github.com/mrazhou/RISE" target="_blank" rel="noopener">Code</a></li>
+        <li><span class="me">Q. Zhou</span>, J. Wu, Y. Jia, S. Zhou, J. Gao, W. Ni, Q. Wang. Weakly Paired Remote Sensing Change Captioning with Large Multimodal Model. <span class="vn">IEEE T-GRS</span>, vol. 64.<a class="pl" href="https://crabwq.github.io/pdf/2026%20WeCap.pdf" target="_blank" rel="noopener">PDF</a><a class="pl" href="https://github.com/mrazhou/WeCap" target="_blank" rel="noopener">Code</a></li>
+        <li>T. Yang*, <span class="me">Q. Zhou*</span>, Q. Wang. Discriminative Perception via Anchored Description for Reasoning Segmentation. <span class="vn">CVPR 2026</span>.<a class="pl" href="https://arxiv.org/pdf/2603.04002" target="_blank" rel="noopener">PDF</a><a class="pl" href="https://github.com/mrazhou/DPAD" target="_blank" rel="noopener">Code</a></li>
+        <li>Q. Wang, <span class="me">Q. Zhou</span>, T. Yang, J. Gao, W. Ni, J. Wu. A Benchmark for Multi-Lingual Vision-Language Learning in Remote Sensing Image Captioning. <span class="vn">Pattern Recognition</span>, vol. 178, 113399.<a class="pl" href="https://doi.org/10.1016/j.patcog.2026.113399" target="_blank" rel="noopener">DOI</a></li>
+        <li>S. Zhang*, <span class="me">Q. Zhou*</span>, Q. Wang, Y. Yuan, J. Gao. Hierarchical Textual-visual Guidance for Referring Remote Sensing Segmentation. <span class="vn">Pattern Recognition</span>, vol. 179, 113579.<a class="pl" href="https://doi.org/10.1016/j.patcog.2026.113579" target="_blank" rel="noopener">DOI</a></li>
+        <li>L. Ning*, <span class="me">Q. Zhou*</span>, Q. Wang, J. Gao, X. Li. Cross-resolution Change Detection in Remote Sensing via Unequal Relationships from A Frequency Perspective. <span class="vn">IEEE T-GRS</span>.<a class="pl" href="https://doi.org/10.1109/TGRS.2025.3590023" target="_blank" rel="noopener">DOI</a></li>
+        <li>T. Yang, <span class="me">Q. Zhou</span>, Q. Wang. DIA: Deriving Linguistic Information from Auxiliary Languages for Remote Sensing Image Captioning. <span class="vn">Pattern Recognition</span>, vol. 171, 112209.<a class="pl" href="https://crabwq.github.io/pdf/2025%20DIA.pdf" target="_blank" rel="noopener">PDF</a></li>
+        <li>Y. Zhang, <span class="me">Q. Zhou</span>, J. Gao, Q. Wang. Beyond Prompt Degradation: Prototype-guided Dual-pool Prompting for Incremental Object Detection. <span class="vn">CVPR 2026</span>.</li>
+        <li>B. Zhao, <span class="me">Q. Zhou</span>, C. Yang, J. Gao, Q. Wang. SHARP: Spectrum-aware Highly-dynamic Adaptation for Resolution Promotion in Remote Sensing Synthesis. <span class="vn">ACM MM 2026</span>.<a class="pl" href="https://arxiv.org/pdf/2603.21783" target="_blank" rel="noopener">PDF</a></li>
+        <li>B. Zhao, <span class="me">Q. Zhou</span>, Y. Wang, C. Yang, Q. Wang. σ: Sigmoid Modulation for Ultra High Resolution Diffusion. <span class="vn">ICML 2026</span>.<a class="pl" href="https://crabwq.github.io/pdf/2026%20SigMa.pdf" target="_blank" rel="noopener">PDF</a><a class="pl" href="https://github.com/bxuanz/SigMa" target="_blank" rel="noopener">Code</a></li>
+        <li>B. Zhao, C. Yang, <span class="me">Q. Zhou</span>, Q. Wang. StructDiff: A Training-Free Framework for Precise Structural Control in Remote Sensing Image Synthesis. <span class="vn">IEEE T-MM</span>.<a class="pl" href="https://crabwq.github.io/pdf/2026%20StructDiff.pdf" target="_blank" rel="noopener">PDF</a></li>
+        <li>Y. Zhang, <span class="me">Q. Zhou</span>, J. Gao, Q. Wang. STAR-IOD: Scale-decoupled Topology Alignment with Pseudo-label Refinement for Remote Sensing Incremental Object Detection. <span class="vn">ISPRS J. P&amp;RS</span>, vol. 238, 650–663.<a class="pl" href="https://crabwq.github.io/pdf/2026%20STAR-IOD.pdf" target="_blank" rel="noopener">PDF</a></li>
+      </ol>
+
+      <p class="year">2025</p>
+      <ol class="fulllist">
+        <li><span class="me">Q. Zhou</span>, J. Gao, Q. Wang. Scale Efficient Training for Large Datasets. <span class="vn">CVPR 2025</span>.<a class="pl" href="https://arxiv.org/pdf/2503.13385" target="_blank" rel="noopener">PDF</a><a class="pl" href="https://github.com/mrazhou/SeTa" target="_blank" rel="noopener">Code</a></li>
+        <li>Y. Jia*, <span class="me">Q. Zhou*</span>, J. Gao, Q. Li, Q. Wang. Like Humans to Few-Shot Learning through Knowledge Permeation of Visual and Language. <span class="vn">IEEE T-MM</span>, vol. 27, 7905–7916.<a class="pl" href="https://crabwq.github.io/pdf/2025%20FINAL_VERSION-2.pdf" target="_blank" rel="noopener">PDF</a><a class="pl" href="https://doi.org/10.1109/TMM.2025.3604977" target="_blank" rel="noopener">DOI</a></li>
+        <li>B. Zhao, C. Yang, <span class="me">Q. Zhou</span>, Q. Wang. RLI-DM: Robust Layout-Based Iterative Diffusion Model for SAR-to-RGB Image Translation. <span class="vn">IEEE T-GRS</span>, vol. 63, 5108009.<a class="pl" href="https://doi.org/10.1109/TGRS.2025.3613938" target="_blank" rel="noopener">DOI</a></li>
+        <li>C. Yang, B. Zhao, <span class="me">Q. Zhou</span>, Q. Wang. MMO-IG: Multi-Class and Multi-Scale Object Image Generation for Remote Sensing. <span class="vn">IEEE T-GRS</span>, vol. 63, 5616412.<a class="pl" href="https://crabwq.github.io/pdf/2025%20MMO-IG.pdf" target="_blank" rel="noopener">PDF</a></li>
+      </ol>
+
+      <p class="year">2024</p>
+      <ol class="fulllist">
+        <li><span class="me">Q. Zhou</span>, J. Gao, Y. Yuan, Q. Wang. Single-stream Extractor Network with Contrastive Pre-training for Remote Sensing Change Captioning. <span class="vn">IEEE T-GRS</span>, vol. 62, 5624514.<a class="pl" href="https://crabwq.github.io/pdf/2024%20SEN.pdf" target="_blank" rel="noopener">PDF</a><a class="pl" href="https://github.com/mrazhou/SEN" target="_blank" rel="noopener">Code</a></li>
+        <li><span class="me">Q. Zhou</span>, J. Gao, Y. Yuan, Q. Wang. RRTrN: A Lightweight and Effective Backbone for Scene Text Recognition. <span class="vn">Expert Systems with Applications</span>, vol. 243, 122769.<a class="pl" href="https://doi.org/10.1016/j.eswa.2023.122769" target="_blank" rel="noopener">DOI</a></li>
+      </ol>
+    </section>
+
+    <!-- ---------- Service ---------- -->
+    <section id="service">
+      <h2 class="sec"><span>🎖 Honors &amp; Service</span></h2>
+      <ul class="kv">
+        <li><span class="k">Honor</span><span>CAST Young Science and Technology Talent Cultivation Program (Doctoral Student Special Plan), 2026.</span></li>
+        <li><span class="k">Reviewer</span><span><em>IEEE T-GRS</em>, <em>ISPRS J. P&amp;RS</em>, <em>Pattern Recognition</em>, <em>AAAI</em>, <em>CVPR</em>, <em>NeurIPS</em>, <em>ICML</em>.</span></li>
+        <li><span class="k">Code</span><span><a href="https://github.com/mrazhou" target="_blank" rel="noopener">github.com/mrazhou</a> — BLS, RePB, SeTa, √r, ReMatch, RISE, WeCap, SEN.</span></li>
+      </ul>
+    </section>
+
+    <footer>
+      <span>© 2026 Qing Zhou · Last updated December 2026</span>
+      <span>Hosted on GitHub Pages</span>
+    </footer>
+
+  </main>
+</div>
+
+</body>
+</html>
