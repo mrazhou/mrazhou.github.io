@@ -224,9 +224,11 @@
   .credo{
     font-family:var(--serif);
     font-style:italic;
-    font-size:17px;line-height:1.7;color:var(--ink);
+    font-size:15.5px;line-height:1.72;color:var(--ink);
     margin:20px 0 2px;letter-spacing:.005em;
   }
+  .statline{margin-top:14px;color:var(--ink-soft);}
+  .statline b{color:var(--accent);font-weight:640;font-variant-numeric:tabular-nums;font-size:16px;}
   .kw{
     font-weight:600;color:var(--ink);
     background:linear-gradient(transparent 64%, rgba(169,124,51,.20) 64%);
@@ -241,7 +243,15 @@
     .avatar{width:72px;height:72px;margin-bottom:0;flex:none;}
     .side h1{font-size:21px;}
     .side .zh{font-size:15px;margin-bottom:0;}
-    .sidenav{display:none;}
+    .sidenav{
+      display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;
+      gap:6px;border-top:1px solid var(--line);margin-top:12px;padding-top:12px;
+    }
+    .sidenav a{
+      font-size:11.5px;padding:3px 10px;border-left:none;border-radius:999px;
+      background:#f4f6f9;color:#5b6573;
+    }
+    .sidenav a:hover{background:var(--accent-soft);color:var(--accent);}
     .side .role{margin:14px 0 1px;}
     .side .aff{margin:0;font-size:12.5px;}
 
@@ -343,6 +353,10 @@
         I am a final-year Ph.D. candidate at <strong>iOPEN, Northwestern Polytechnical University</strong>, advised by
         <strong>Prof. Qi Wang</strong>. My research interests include <span class="kw">efficient training and inference of large models</span>,
         and <span class="kw">temporal remote sensing interpretation</span> with <span class="kw">multimodal large models</span>.
+      </p>
+      <p class="lede statline">
+        <b id="n-fa">15</b> first-author papers — <b id="n-ccfa">7</b> in CCF-A venues,
+        <b id="n-q1">7</b> in CAS Q1 journals.
       </p>
       <p class="credo">
         Compression is intelligence — first of knowledge, then of the cost of knowing.
@@ -517,5 +531,37 @@
   </main>
 </div>
 
+
+<script>
+(function () {
+  var CCFA = ['CVPR','ICML','ICLR','KDD','AAAI','ACM MM','NeurIPS'];
+  var Q1 = ['IEEE T-GRS','IEEE T-MM','Pattern Recognition','ISPRS','Expert Systems'];
+  var items = document.querySelectorAll('#fulllist .fulllist li');
+  var fa = 0, ccfa = 0, q1 = 0;
+
+  Array.prototype.forEach.call(items, function (li) {
+    var me = li.querySelector('.me');
+    if (!me) return;
+
+    // 收集 .me 之前的所有内容（含文本节点）
+    var before = '', node = me;
+    while ((node = node.previousSibling)) before = (node.textContent || '') + before;
+    before = before.trim();
+
+    var first = before === '';
+    var cofirst = !first && /\*/.test(before) && me.textContent.indexOf('*') > -1;
+    if (!first && !cofirst) return;
+    fa++;
+
+    var vn = li.querySelector('.vn');
+    var venue = vn ? vn.textContent : '';
+    if (CCFA.some(function (v) { return venue.indexOf(v) > -1; })) ccfa++;
+    if (Q1.some(function (v) { return venue.indexOf(v) > -1; })) q1++;
+  });
+
+  var set = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
+  set('n-fa', fa); set('n-ccfa', ccfa); set('n-q1', q1);
+})();
+</script>
 </body>
 </html>
