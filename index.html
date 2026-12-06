@@ -236,22 +236,52 @@
   /* ================= 响应式 ================= */
   @media (max-width:940px){
     .wrap{grid-template-columns:1fr;gap:0;padding:0 22px;}
-    .side{position:static;padding:36px 0 24px;border-bottom:1px solid var(--line);}
-    .side-top{display:flex;gap:18px;align-items:center;justify-content:center;text-align:center;}
-    .avatar{width:86px;height:86px;margin-bottom:0;flex:none;}
+    .side{position:static;padding:30px 0 16px;border-bottom:1px solid var(--line);}
+    .side-top{display:flex;gap:14px;align-items:center;justify-content:center;text-align:center;}
+    .avatar{width:72px;height:72px;margin-bottom:0;flex:none;}
+    .side h1{font-size:21px;}
+    .side .zh{font-size:15px;margin-bottom:0;}
     .sidenav{display:none;}
-    .links{margin-bottom:16px;}
-    main{padding:32px 0 72px;}
-    .news li{padding:4px 0;}
+    .side .role{margin:14px 0 1px;}
+    .side .aff{margin:0;font-size:12.5px;}
+
+    /* 联系方式收成一行，二维码缩小并排 */
+    .links{
+      display:flex;flex-wrap:wrap;justify-content:center;
+      gap:0;margin:10px 0 0;font-size:12.5px;
+    }
+    .links li{margin:0;display:inline-flex;gap:0;align-items:baseline;}
+    .links li + li::before{content:"·";color:#c2cad4;margin:0 9px;}
+    .links .k{display:none;}
+    .qr{justify-content:center;gap:8px;margin:10px 0 0;}
+    .qr img{width:54px;height:54px;}
+    .qr span{font-size:9.5px;line-height:1.5;}
+
+    main{padding:26px 0 72px;}
+    section{margin-bottom:38px;}
+    .news li{padding:3px 0;}
     .theme{grid-template-columns:30px 1fr;gap:10px;}
-    .pub{grid-template-columns:1fr;gap:14px;}
-    .fig{height:auto;max-height:230px;padding:4px;object-position:center;}
+    .pub{grid-template-columns:1fr;gap:14px;padding:16px 0;}
     .pub .body{text-align:left;}
     .side .zh{margin-left:0;letter-spacing:.3em;text-indent:.3em;}
     .side .role,.side .aff{text-align:center;}
-    .links li{justify-content:center;}
-    .qr{justify-content:center;}
+
+    /* 窄屏精简：隐藏配图与研究方向，让论文信息更快进入视线 */
+    .fig{display:none;}
+    #research{display:none;}
     .kv li{grid-template-columns:1fr;gap:3px;}
+  }
+  @media (max-width:560px){
+    .pub .title{font-size:15px;}
+    .fulllist li{font-size:12.5px;line-height:21px;}
+    .fulllist li::before{line-height:21px;}
+    h2.sec .cnt{display:none;}
+  }
+  @media (max-width:430px){
+    .links{font-size:11.5px;}
+    .links li + li::before{margin:0 6px;}
+    .side h1{font-size:19px;}
+    .side .aff{font-size:12px;}
   }
   @media print{
     .side{position:static;}.sidenav,.links,.qr{display:none;}
