@@ -188,53 +188,24 @@
 })();
 
 (() => {
-  const metrics = window.qzMetrics || {};
-  function show(id, value, date) {
-    if (!Number.isSafeInteger(value) || value < 0) return;
-    const link = document.getElementById(id);
-    link.querySelector('b').textContent = value.toLocaleString('en-US')+' '+id;
-    link.title = (id==='stars'?'Public non-fork repositories':'Google Scholar')+' · '+date;
+  const link = document.getElementById('citations');
+  const saved = window.qzMetrics?.citations;
+  function show(snapshot) {
+    if (!Number.isSafeInteger(snapshot?.value) || snapshot.value < 0) return;
+    const label = snapshot.value === 1 ? ' citation' : ' citations';
+    link.querySelector('b').textContent = snapshot.value.toLocaleString('en-US') + label;
+    link.title = 'Google Scholar · ' + snapshot.date;
   }
-  for (const id of ['stars','citations']) show(id,metrics[id]?.value,metrics[id]?.date);
-  async function refreshStars() {
-    const date = new Date().toISOString().slice(0,10);
-    if (metrics.stars?.date === date) return;
-    const saved = JSON.parse(localStorage.getItem('qz-stars') || 'null');
-    if (saved && (!metrics.stars || saved.date >= metrics.stars.date)) {
-      show('stars',saved.value,saved.date);
-      if (saved.date === date) return;
-    }
-    let value = 0;
-    for(let page=1; ; page++) {
-      const res = await fetch('https://api.github.com/users/mrazhou/repos?type=owner&per_page=100&page='+page);
-      if (!res.ok) return;
-      const repos = await res.json();
-      for (const repo of repos) if (!repo.fork) value+=repo.stargazers_count;
-      if (repos.length < 100) break;
-    }
-    show('stars',value,date);
-    localStorage.setItem('qz-stars', JSON.stringify({value,date}));
-  }
-  // A scheduled commit may not rebuild Pages. Read the public snapshot as data.
-  async function refresh() {
-    if (location.hostname === 'mrazhou.github.io') {
-      try {
-        const response = await fetch('https://raw.githubusercontent.com/mrazhou/mrazhou.github.io/HEAD/assets/metrics.json');
-        if (response.ok) {
-          const snapshot = await response.json();
-          for (const id of ['stars','citations']) {
-            const next = snapshot[id];
-            if (next && (!metrics[id] || next.date >= metrics[id].date)) {
-              metrics[id] = next;
-              show(id,next.value,next.date);
-            }
-          }
-        }
-      } catch { /* The embedded counts remain available. */ }
-    }
-    await refreshStars();
-  }
-  refresh().catch(()=>{ /* Keep the last successful snapshot offline. */ });
+  show(saved);
+  // Scheduled commits may not rebuild Pages. Read the latest public snapshot.
+  if (location.hostname !== 'mrazhou.github.io') return;
+  fetch('https://raw.githubusercontent.com/mrazhou/mrazhou.github.io/HEAD/assets/metrics.json')
+    .then(response => response.ok ? response.json() : null)
+    .then(data => {
+      const next = data?.citations;
+      if (next && (!saved || next.date >= saved.date)) show(next);
+    })
+    .catch(() => { /* Keep the embedded snapshot offline. */ });
 })();
 
 (() => {

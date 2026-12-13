@@ -1,19 +1,26 @@
 # Qing Zhou — Academic Homepage
 
-Source of my personal academic homepage: **https://mrazhou.github.io**
+[Homepage](https://mrazhou.github.io/) · [Google Scholar](https://scholar.google.com/citations?user=DyI5gRcAAAAJ) · [GitHub @mrazhou](https://github.com/mrazhou)
 
-A single static page — no build step, no framework, no dependencies beyond a web font that degrades gracefully to system serif.
+My research focuses on efficient AI and Earth observation. This site brings together my papers, research code and academic updates. GitHub Pages serves the static site without a build step. A separate Cloudflare Worker powers the visitor map.
 
 ## Contents
 
 | Section | What it holds |
 | --- | --- |
 | About | Position, affiliation, advisor, and the two lines of my research |
-| Research Topics | Areas and sub-topics I work on |
+| Research Topics | Shortcuts to papers on Efficient AI, Remote Sensing and MLLMs |
 | News | Recent acceptances, awards and milestones |
 | Selected Works | Four papers with figures and one-paragraph results |
-| All Publications | Full list, 2024–2027, with paper / code links where available |
+| All Publications | Filterable publication list, BibTeX copying and links to available code |
 | Honors & Service | Award, reviewing, and code releases |
+| Visitors | Page views by country or region on a dotted world map |
+
+## Profile links and citations
+
+The GitHub link opens [@mrazhou](https://github.com/mrazhou) directly. Individual papers link to their code repositories where available.
+
+The [citation workflow](.github/workflows/metrics.yml) runs daily at 22:23 UTC and can also be triggered manually. It saves the Google Scholar citation count and date in `assets/metrics.json` and `assets/metrics.js`. If Scholar is unavailable, the last successful count stays visible. Hover over the citation count to see the snapshot date.
 
 ## Editing
 
@@ -35,10 +42,10 @@ To redeploy the Worker, run `npx wrangler deploy` from visitor-counter in the au
 
 ## Deployment
 
-Served by GitHub Pages from the `main` branch root. A push to `main` republishes the site within a minute.
+GitHub Pages publishes the root of the `main` branch. Deploy changes to the visitor Worker separately.
 
 ```bash
-git add -A
+git add index.html
 git commit -m "update publications"
 git push
 ```

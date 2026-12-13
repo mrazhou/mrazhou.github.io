@@ -1,7 +1,6 @@
-"""Refresh public counters independently and preserve the last successful values."""
+"""Refresh Google Scholar citations and preserve the last successful count."""
 import datetime
 import json
-import os
 import re
 import urllib.request
 from pathlib import Path
@@ -22,25 +21,11 @@ def citations():
     return int(match[1].replace(',', ''))
 
 
-def stars():
-    total = 0
-    page = 1
-    while True:
-        url = f'https://api.github.com/users/mrazhou/repos?type=owner&per_page=100&page={page}'
-        headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN']} if os.getenv('GH_TOKEN') else {}
-        with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=20) as response:
-            repos = json.load(response)
-        total += sum(repo['stargazers_count'] for repo in repos if not repo['fork'])
-        if len(repos) < 100:
-            return total
-        page += 1
-
-
-for counter in (citations, stars):
-    try:
-        data[counter.__name__] = dict(value=counter(), date=date)
-    except Exception as error:
-        print(f'::warning::{counter.__name__} unavailable, keeping previous count ({error})')
+try:
+    data = {'citations': dict(value=citations(), date=date)}
+except Exception as error:
+    print(f'::warning::Google Scholar unavailable, keeping previous count ({error})')
+    data = {'citations': data['citations']}
 
 snapshot = json.dumps(data, separators=(',', ':'))
 path.write_text(snapshot + '\n')

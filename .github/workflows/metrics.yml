@@ -1,4 +1,4 @@
-name: Refresh public research metrics
+name: Refresh Google Scholar citations
 on:
   workflow_dispatch:
   schedule:
@@ -10,9 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Update available counts
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Update citation count
         run: python3 .github/update_metrics.py
       - name: Save changed metrics
         run: |
@@ -20,5 +18,5 @@ jobs:
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Refresh academic metrics'
+          git commit -m 'Refresh Google Scholar citations'
           git push
