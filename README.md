@@ -15,28 +15,21 @@ A single static page — no build step, no framework, no dependencies beyond a w
 | All Publications | Full list, 2024–2027, with paper / code links where available |
 | Honors & Service | Award, reviewing, and code releases |
 
-## Structure
-
-```
-.
-├── index.html          # everything: markup, styles, content
-├── assets/
-│   ├── avatar.png      # portrait
-│   ├── wechat.jpg      # WeChat QR code
-│   └── figs/           # figures for the selected papers
-└── README.md
-```
-
-Images are stored locally rather than hot-linked, so the page renders offline and does not break when a third-party host changes.
-
 ## Editing
 
-All text lives directly in `index.html`, organised by section comments such as `<!-- ---------- News ---------- -->`.
+Open index.html directly to preview the page. The visual styles live in assets/academic-glass.css and the interactions in assets/academic-glass.js. The header, favicon and footer use assets/qz.svg. The two affiliation seals share the [official iOPEN image](https://iopen.nwpu.edu.cn/images/logo3.png).
 
-- **Add a news item** — a new `<li>` inside `<ul class="news">`, following `<span class="d">YYYY.MM</span>` plus one sentence, newest first.
-- **Add a paper** — a new `<li>` inside the `<ol class="fulllist">` of the corresponding year. Numbering is automatic (CSS counters), so inserting a line renumbers the rest.
-- **Add a selected paper** — copy a `<div class="pub">` block: figure on the left, then title, authors, venue badges, one-paragraph result, and `Paper` / `Code` links.
-- **Change colours** — the four design tokens sit at the top of the `<style>` block: `--ink`, `--accent`, `--gold`, `--line`.
+Add papers under the corresponding year in All Publications. Use a unique permanent paper ID and space-separated data-topics values (efficiency, remote, mllm, vision, generation). The title, authors, venue and links supply the BibTeX fields. Add each selected work to the selected lookup in academic-glass.js. Verify citations against the original publication before release.
+
+Equal contributions use the equal class. The corresponding and project-leader styles are reserved for explicitly confirmed roles. Add the matching legend only when that role is used.
+
+## Visitor map
+
+The point grid in assets/atlas.js comes from [Natural Earth 1:110m country polygons](https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/). Regions too small for a grid point are still listed. The permanent marker shows the home institution.
+
+The map works offline. Counting is disabled when data-endpoint is empty. The optional Cloudflare Worker stores aggregate page views by country or region in a SQLite-backed Durable Object. It does not store IP addresses, visitor identifiers or event logs in the application database. Page views include repeat visits and may include automated traffic. Cloudflare processes incoming requests.
+
+To enable counting, deploy from visitor-counter with npx wrangler deploy in an authorized Cloudflare account. Set the atlas section data-endpoint to the resulting HTTPS Worker URL followed by /views. Only the production origin https://mrazhou.github.io sends requests. DNT and GPC requests read totals without incrementing them. No tracking runs in local previews.
 
 ## Deployment
 

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" fill="none">
+  <defs>
+    <linearGradient id="ocean" x2=".85" y2="1"><stop stop-color="#65b6ff"/><stop offset=".53" stop-color="#2263ef"/><stop offset="1" stop-color="#10379e"/></linearGradient>
+    <clipPath id="globe"><path d="M29 4a24 24 0 1 1-15.9 42H24V35H14V24h10V13h-14A24 24 0 0 1 29 4Z"/></clipPath>
+  </defs>
+  <g clip-path="url(#globe)">
+    <circle cx="29" cy="28" r="24" fill="url(#ocean)"/>
+    <g transform="rotate(-22 29 28)" stroke="#fff" stroke-width="1.8" opacity=".94">
+      <ellipse cx="29" cy="28" rx="11.5" ry="24"/>
+      <path d="M4 28h50M6 13q23 9 46 0M6 43q23-9 46 0"/>
+    </g>
+  </g>
+  <rect x="13" y="15" width="8.5" height="8.5" rx="2" fill="#357ffd"/>
+  <rect x="4" y="25" width="7" height="7" rx="1.6" fill="#639fff"/>
+  <rect x="14" y="37.5" width="7.5" height="7.5" rx="1.6" fill="#244fd8"/>
+  <rect x=".5" y="15" width="4.5" height="4.5" rx="1.2" fill="#90c5ff"/>
+  <rect x="4" y="39" width="4.5" height="4.5" rx="1.2" fill="#6098ff"/>
+</svg>
