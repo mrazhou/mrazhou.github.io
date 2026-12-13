@@ -6,10 +6,7 @@ workers_dev = true
 [observability]
 enabled = false
 
-[[durable_objects.bindings]]
-name = "COUNTS"
-class_name = "Views"
-
-[[migrations]]
-tag = "v1"
-new_sqlite_classes = ["Views"]
+[[d1_databases]]
+binding = "COUNTS"
+database_name = "qing-zhou-views"
+database_id = "c47cf404-049c-4db8-8ec5-0664a4f503d2"

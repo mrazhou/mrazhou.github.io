@@ -27,9 +27,11 @@ Equal contributions use the equal class. The corresponding and project-leader st
 
 The point grid in assets/atlas.js comes from [Natural Earth 1:110m country polygons](https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/). Regions too small for a grid point are still listed. The permanent marker shows the home institution.
 
-The map works offline. Counting is disabled when data-endpoint is empty. The optional Cloudflare Worker stores aggregate page views by country or region in a SQLite-backed Durable Object. It does not store IP addresses, visitor identifiers or event logs in the application database. Page views include repeat visits and may include automated traffic. Cloudflare processes incoming requests.
+The map works offline. The Cloudflare Worker stores aggregate page views by country or region in D1. It does not store IP addresses, visitor identifiers or event logs in the application database. Page views include repeat visits and may include automated traffic. Cloudflare processes incoming requests.
 
-To enable counting, deploy from visitor-counter with npx wrangler deploy in an authorized Cloudflare account. Set the atlas section data-endpoint to the resulting HTTPS Worker URL followed by /views. Only the production origin https://mrazhou.github.io sends requests. DNT and GPC requests read totals without incrementing them. No tracking runs in local previews.
+Only the production site https://mrazhou.github.io sends requests. DNT and GPC requests read totals without incrementing them. No tracking runs in local previews. Clear the atlas section's data-endpoint to disable requests.
+
+To redeploy the Worker, run `npx wrangler deploy` from visitor-counter in the authorized account. For a new installation, create a D1 database, update the COUNTS binding in wrangler.toml and run `CREATE TABLE IF NOT EXISTS views (region TEXT PRIMARY KEY, total INTEGER NOT NULL);` in the D1 console before deploying. Update the allowed origin, frontend hostname and data-endpoint (Worker URL plus /views) for the new site.
 
 ## Deployment
 

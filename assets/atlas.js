@@ -35,7 +35,10 @@
   function display(counts) {
     const entries = Object.entries(counts).filter(([id,n])=>/^[A-Z]{2}$/.test(id) && Number.isSafeInteger(n) && n>0)
       .sort((a,b)=>b[1]-a[1]);
-    if (!entries.length) return;
+    if (!entries.length) {
+      summary.textContent='No visitor data yet.';
+      return;
+    }
     const total = entries.reduce((sum,[,n])=>sum+n,0);
     summary.textContent = total.toLocaleString('en-US')+(total===1?' view':' views')+' · '+entries.length+(entries.length===1?' region':' regions');
     atlas.querySelector('details').hidden=false;
@@ -56,6 +59,7 @@
 
   const url = atlas.dataset.endpoint;
   if (!url || location.hostname!=='mrazhou.github.io') return;
+  summary.textContent='Loading visitor data…';
   const privateMode = navigator.doNotTrack==='1' || navigator.globalPrivacyControl;
   fetch(url,{method:privateMode?'GET':'POST',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'})
     .then(res=>{if (!res.ok) throw Error(); return res.json()})
