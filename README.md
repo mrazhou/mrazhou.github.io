@@ -36,7 +36,11 @@ The point grid in assets/atlas.js comes from [Natural Earth 1:110m country polyg
 
 The map works offline. The Cloudflare Worker stores aggregate page views by country or region in D1. It does not store IP addresses, visitor identifiers or event logs in the application database. Page views include repeat visits and may include automated traffic. Cloudflare processes incoming requests.
 
-Only the production site https://mrazhou.github.io sends requests. DNT and GPC requests read totals without incrementing them. No tracking runs in local previews. Clear the atlas section's data-endpoint to disable requests.
+The [snapshot workflow](.github/workflows/visitors.yml) reads totals every six hours using GET, validates them against the previous totals and commits changes to [assets/visitors.json](assets/visitors.json). It checks the published file and requests a Pages rebuild if needed. Run it manually from Actions to refresh sooner. If the Worker is unavailable or returns incomplete data, the previous file stays in place.
+
+The page loads the same-origin snapshot alongside the live request and displays the newer totals without adding them together. Visitors who cannot reach the Worker can see saved totals, but their visit cannot be recorded if the request never reaches the Worker. If both sources fail, the base map and home marker remain visible.
+
+Only the production site https://mrazhou.github.io sends browser requests to the Worker. DNT and GPC requests read totals without incrementing them. No tracking runs in local previews. Clear the atlas section's data-endpoint to disable live requests.
 
 To redeploy the Worker, run `npx wrangler deploy` from visitor-counter in the authorized account. For a new installation, create a D1 database, update the COUNTS binding in wrangler.toml and run `CREATE TABLE IF NOT EXISTS views (region TEXT PRIMARY KEY, total INTEGER NOT NULL);` in the D1 console before deploying. Update the allowed origin, frontend hostname and data-endpoint (Worker URL plus /views) for the new site.
 

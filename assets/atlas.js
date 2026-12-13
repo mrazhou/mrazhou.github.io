@@ -32,14 +32,22 @@
   add('circle',{...home,r:12,opacity:.16});
   add('circle',{...home,r:5});
   const names = typeof Intl.DisplayNames === 'function' && new Intl.DisplayNames('en',{type:'region'});
-  function display(counts) {
+  let shown = 0;
+  function display(counts, snapshot) {
     const entries = Object.entries(counts).filter(([id,n])=>/^[A-Z]{2}$/.test(id) && Number.isSafeInteger(n) && n>0)
       .sort((a,b)=>b[1]-a[1]);
-    if (!entries.length) {
-      summary.textContent='No visitor data yet.';
-      return;
-    }
     const total = entries.reduce((sum,[,n])=>sum+n,0);
+    // Both sources contain cumulative totals. A late snapshot must never undo a live update.
+    if (!total || total < shown || (snapshot && total === shown)) return;
+    shown = total;
+    summary.title = snapshot ? 'Last saved visitor counts' : 'Live visitor counts';
+    detail.textContent='';
+    atlas.querySelector('ul').replaceChildren();
+    for (const path of shapes.values()) {
+      path.classList.remove('active');
+      path.style.removeProperty('--level');
+      path.onpointerenter=path.onpointerleave=null;
+    }
     summary.textContent = total.toLocaleString('en-US')+(total===1?' view':' views')+' · '+entries.length+(entries.length===1?' region':' regions');
     atlas.querySelector('details').hidden=false;
     for (const [code,count] of entries) {
@@ -57,12 +65,25 @@
   }
 
 
+  async function load(url, method, snapshot) {
+    const controller = new AbortController();
+    const timer = setTimeout(()=>controller.abort(), 8000);
+    try {
+      const response = await fetch(url, {
+        method, credentials:'omit', referrerPolicy:'no-referrer',
+        cache:snapshot ? 'default' : 'no-store', signal:controller.signal
+      });
+      if (response.ok) display(await response.json(), snapshot);
+    } catch {
+      // Leave the other source or the base map visible.
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  if (location.protocol !== 'file:') load('assets/visitors.json','GET',true);
   const url = atlas.dataset.endpoint;
   if (!url || location.hostname!=='mrazhou.github.io') return;
-  summary.textContent='Loading visitor data…';
   const privateMode = navigator.doNotTrack==='1' || navigator.globalPrivacyControl;
-  fetch(url,{method:privateMode?'GET':'POST',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'})
-    .then(res=>{if (!res.ok) throw Error(); return res.json()})
-    .then(display)
-    .catch(()=>summary.textContent='Visitor data unavailable.');
+  load(url,privateMode?'GET':'POST',false);
 })();

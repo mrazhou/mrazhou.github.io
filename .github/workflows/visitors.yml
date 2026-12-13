@@ -1,0 +1,50 @@
+name: Sync visitor snapshot
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 */6 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/visitors.yml', '.github/update_visitors.py']
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: visitor-snapshot
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch and validate regional totals
+        run: python3 .github/update_visitors.py
+      - name: Commit changed totals
+        run: |
+          git add assets/visitors.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh visitor snapshot'
+          git push origin HEAD:main
+      - name: Publish and verify the snapshot on Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          published() {
+            curl -fsS --max-time 10 "https://mrazhou.github.io/assets/visitors.json?check=$GITHUB_RUN_ID-$1" | cmp -s assets/visitors.json -
+          }
+          # The initial push already starts a Pages build.
+          if [ "$GITHUB_EVENT_NAME" = push ]; then sleep 45; fi
+          published 0 && exit 0
+          # Commits made with GITHUB_TOKEN do not automatically rebuild Pages.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          for attempt in {1..10}; do
+            sleep 12
+            published "$attempt" && exit 0
+          done
+          echo "::error::Published snapshot could not be verified."
+          exit 1
