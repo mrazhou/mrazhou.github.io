@@ -17,11 +17,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: main
       - name: Fetch and validate regional totals
-        run: python3 .github/update_visitors.py
+        run: |
+          curl -fsS --retry 2 --max-time 20 -H 'Origin: https://mrazhou.github.io' \
+            -A 'mrazhou-homepage/1.0 (+https://mrazhou.github.io/)' \
+            -o "$RUNNER_TEMP/visitors.json" 'https://qing-zhou-views.chautsing.workers.dev/views' \
+            || { echo "::error::Could not read regional totals from the Worker."; exit 1; }
+          python3 .github/update_visitors.py < "$RUNNER_TEMP/visitors.json"
       - name: Commit changed totals
         run: |
           git add assets/visitors.json

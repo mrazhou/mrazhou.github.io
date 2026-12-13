@@ -2,14 +2,11 @@
 import json
 import re
 from pathlib import Path
-from urllib.request import Request, urlopen
+import sys
 
 path = Path('assets/visitors.json')
 previous = json.loads(path.read_text())
-request = Request('https://qing-zhou-views.chautsing.workers.dev/views',
-                  headers={'Origin': 'https://mrazhou.github.io'})
-with urlopen(request, timeout=20) as response:
-    counts = json.load(response)
+counts = json.load(sys.stdin)
 
 if not isinstance(counts, dict) or not counts or not all(
     re.fullmatch('[A-Z]{2}', code) and type(value) is int and 0 < value < 2**53
