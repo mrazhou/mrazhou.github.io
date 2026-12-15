@@ -8,6 +8,7 @@
   const summary = document.querySelector('#visit-summary');
   const detail = document.querySelector('#place');
   const shapes = new Map();
+  const displayCode = code => ['HK','MO','TW'].includes(code) ? 'CN' : code;
 
   function add(tag, attrs) {
     const el = document.createElementNS(map.namespaceURI,tag);
@@ -15,18 +16,18 @@
     map.append(el);
     return el;
   }
+  // The coarse grid misses Taiwan and the Pearl River estuary.
+  const paths = new Map([['CN', 'M668 145h.01M653 148h.01']]);
   for (const region of cells.split(' ')) {
-    let path = '';
+    const code = displayCode(region.slice(0,2));
+    let path = paths.get(code) || '';
     for (let i=2; i<region.length; i+=3) {
       const n = parseInt(region.slice(i,i+3),36);
-
-
-
-
       path += 'M'+(5*(n%160))+' '+(5*Math.floor(n/160))+'h.01';
     }
-    shapes.set(region.slice(0,2),add('path',{d:path}));
+    paths.set(code,path);
   }
+  for (const [code,d] of paths) shapes.set(code,add('path',{d}));
 
   const home = {cx:642.1,cy:110.5};
   add('circle',{...home,r:12,opacity:.16});
@@ -34,8 +35,13 @@
   const names = typeof Intl.DisplayNames === 'function' && new Intl.DisplayNames('en',{type:'region'});
   let shown = 0;
   function display(counts, snapshot) {
-    const entries = Object.entries(counts).filter(([id,n])=>/^[A-Z]{2}$/.test(id) && Number.isSafeInteger(n) && n>0)
-      .sort((a,b)=>b[1]-a[1]);
+    const grouped = new Map();
+    for (const [id,n] of Object.entries(counts)) {
+      if (!/^[A-Z]{2}$/.test(id) || !Number.isSafeInteger(n) || n<=0) continue;
+      const code = displayCode(id);
+      grouped.set(code,(grouped.get(code) || 0)+n);
+    }
+    const entries = [...grouped].sort((a,b)=>b[1]-a[1]);
     const total = entries.reduce((sum,[,n])=>sum+n,0);
     // Both sources contain cumulative totals. A late snapshot must never undo a live update.
     if (!total || total < shown || (snapshot && total === shown)) return;
@@ -51,7 +57,8 @@
     summary.textContent = total.toLocaleString('en-US')+(total===1?' view':' views')+' · '+entries.length+(entries.length===1?' region':' regions');
     atlas.querySelector('details').hidden=false;
     for (const [code,count] of entries) {
-      const label = (names ? names.of(code) : code)+' · '+count.toLocaleString('en-US');
+      const name = code==='CN' ? 'China' : (names ? names.of(code) : code);
+      const label = name+' · '+count.toLocaleString('en-US');
       const li=document.createElement('li');
       li.textContent=label;
       atlas.querySelector('ul').append(li);

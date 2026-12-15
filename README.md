@@ -34,6 +34,8 @@ Equal contributions use the equal class. The corresponding and project-leader st
 
 The point grid in assets/atlas.js comes from [Natural Earth 1:110m country polygons](https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/). Regions too small for a grid point are still listed. The permanent marker shows the home institution.
 
+The map, tooltips, region list and published snapshot combine CN, HK, MO and TW under China. This grouping preserves the total page views.
+
 The map works offline. The Cloudflare Worker stores aggregate page views by country or region in D1. It does not store IP addresses, visitor identifiers or event logs in the application database. Page views include repeat visits and may include automated traffic. Cloudflare processes incoming requests.
 
 The [snapshot workflow](.github/workflows/visitors.yml) reads totals every six hours using GET, validates them against the previous totals and commits changes to [assets/visitors.json](assets/visitors.json). It checks the published file and requests a Pages rebuild if needed. Run it manually from Actions to refresh sooner. If the Worker is unavailable or returns incomplete data, the previous file stays in place.
